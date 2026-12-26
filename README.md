@@ -1,5 +1,7 @@
 # MySQL-to-Power-BI Business Intelligence Pipeline
 
+> The repository name still says SQL Server, but the documented project uses MySQL. Confirm a replacement repository name before renaming; repository links and existing clones may need updating.
+
 ## Overview
 
 This portfolio project demonstrates an end-to-end business intelligence workflow for a fictional retail company, **ComfyCo**. It takes operational data through extraction, MySQL staging and transformation, dimensional modeling, and interactive Power BI reporting.
@@ -60,7 +62,7 @@ The project follows an analytical star-schema pattern:
 
 ## Dashboard Preview
 
-![ComfyCo Power BI report example](powerbi-model/Comfy%20Co%20Report%20-%20PBI%20Report%20Example.png)
+The current repository contains SQL scripts only; a Power BI report file or preview image is not included.
 
 | Dashboard area | Primary purpose |
 |---|---|
@@ -84,14 +86,13 @@ The project follows an analytical star-schema pattern:
 ```text
 .
 ├── sql-scripts/
-│   ├── actual_*                 # Source loading and initial cleaning patterns
-│   └── clean_*                  # Transformed tables, views, and join keys
-├── powerbi-model/
-│   └── Comfy Co Report - PBI Report Example.png
-├── dashboard-images/            # Reserved for exported dashboard visuals
-├── video-walkthrough/           # Reserved for project demonstration media
+│   ├── actual_*.sql
+│   ├── clean_*.sql
+│   └── .xlsx                    # Existing entry; purpose not documented
 └── README.md
 ```
+
+The report and preview folders mentioned in earlier documentation are not present in the current repository. Confirm the purpose of `sql-scripts/.xlsx` before changing it.
 
 ## Reproduce the Workflow
 
@@ -100,7 +101,7 @@ The project follows an analytical star-schema pattern:
 - MySQL Server 8.x or later
 - MySQL Workbench or another SQL client
 - Power BI Desktop on Windows
-- Access to the source workbooks or CSV files
+- Separately prepared source workbooks or CSV files (they are not included here)
 
 ### 1. Create the database
 
@@ -117,7 +118,7 @@ Load each operational workbook or CSV source into MySQL using MySQL Workbench im
 
 ### 3. Run SQL transformations
 
-Start with the `actual_*` scripts to create or transform cleaned tables, then run the matching `clean_*` scripts to create dimensions, join keys, and reporting structures.
+Start with each `actual_*` script to create or load its source table, then run the corresponding `clean_*` script to create transformed tables, dimensions, join keys, and reporting structures. The source data must be loaded separately; the repository does not include the workbooks described in this guide.
 
 Example ordering:
 
@@ -128,7 +129,7 @@ SOURCE sql-scripts/actual_salestargets.sql;
 SOURCE sql-scripts/clean_salestargets.sql;
 ```
 
-Repeat the pattern for the operational datasets included in `sql-scripts/`.
+Repeat the pattern for the matching scripts included in `sql-scripts/`. Review each script's SQL and dependencies before running it against a database.
 
 ### 4. Validate before modeling
 
