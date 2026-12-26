@@ -1,6 +1,6 @@
 # MySQL-to-Power-BI Business Intelligence Pipeline
 
-> The repository name still says SQL Server, but the documented project uses MySQL. Confirm a replacement repository name before renaming; repository links and existing clones may need updating.
+> The repository name still says SQL Server, but the documented project uses MySQL. A rename to `mysql-to-powerbi-data-pipeline` is approved and pending a repository-settings update; update public links after it is applied.
 
 ## Overview
 
